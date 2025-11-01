@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PitchCraft — Idea Form</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <h1 class="title">PitchCraft</h1>
+      <p class="subtitle">Enter your startup idea — see the pitch on next page ✨</p>
+    </header>
+
+    <section class="card form-card">
+      <h2>Enter your idea</h2>
+      <label class="label">
+        Idea / Problem
+        <textarea id="idea" placeholder="e.g. connect students with mentors" rows="3"></textarea>
+      </label>
+
+      <div class="row">
+        <label class="label small">
+          Tone
+          <select id="tone">
+            <option value="friendly">Friendly</option>
+            <option value="formal">Formal</option>
+            <option value="playful">Playful</option>
+          </select>
+        </label>
+
+        <label class="label small">
+          Industry
+          <input id="industry" type="text" placeholder="Education, Health, Fintech..." />
+        </label>
+      </div>
+
+      <div class="actions">
+        <button id="generateBtn" class="btn primary">Generate Pitch</button>
+        <button id="clearBtn" class="btn ghost">Clear</button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Made with ♥ — PitchCraft demo</p>
+    </footer>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>

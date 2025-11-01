@@ -1,0 +1,95 @@
+:root{
+  --bg:#0f1724;
+  --card:#0b1220;
+  --muted:#9aa6b2;
+  --accent:#6ee7b7;
+  --accent-2:#7dd3fc;
+  --glass: rgba(255,255,255,0.03);
+  --radius:16px;
+  --maxw:900px;
+  --gap:18px;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  background:linear-gradient(180deg,#071027 0%,#081124 80%);
+  color:#e6eef6;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  padding:32px 16px;
+}
+
+.container{
+  width:100%;
+  max-width:var(--maxw);
+}
+
+.hero{text-align:center;margin-bottom:20px;}
+.title{
+  font-size:2.2rem;
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  color:transparent;
+  font-weight:700;
+}
+.subtitle{color:var(--muted);}
+
+.card{
+  background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));
+  border-radius:var(--radius);
+  padding:20px;
+  box-shadow:0 6px 30px rgba(2,6,23,0.6);
+  border:1px solid rgba(255,255,255,0.04);
+  margin-bottom:20px;
+}
+
+.label{display:block;margin-bottom:12px;color:var(--muted);}
+.label textarea, .label input, .label select{
+  width:100%;
+  margin-top:8px;
+  padding:12px;
+  border-radius:10px;
+  background:var(--glass);
+  border:1px solid rgba(255,255,255,0.05);
+  color:#fff;
+  font-size:0.95rem;
+}
+
+.row{display:flex;gap:12px;flex-wrap:wrap;}
+.small{flex:1;}
+
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;}
+.btn{
+  padding:10px 14px;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:600;
+  transition:all .15s;
+}
+.btn.primary{
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  color:#04222b;
+  border:none;
+}
+.btn.ghost{
+  background:transparent;
+  border:1px solid rgba(255,255,255,0.1);
+  color:var(--muted);
+}
+.btn:hover{transform:translateY(-2px);}
+
+.footer{text-align:center;color:var(--muted);margin-top:10px;}
+
+.tagline{
+  font-style:italic;
+  color:var(--accent);
+  margin-bottom:1rem;
+  font-size:1.1rem;
+}
+
+hr{border:none;border-top:1px solid rgba(255,255,255,0.1);margin:10px 0;}

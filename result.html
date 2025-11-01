@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PitchCraft — Your Result</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <h1 class="title">Your Startup Pitch</h1>
+      <p class="subtitle">Generated from your idea 💡</p>
+    </header>
+
+    <section class="card output-card" id="output">
+      <h2 id="startupName"></h2>
+      <p id="tagline" class="tagline"></p>
+      <hr/>
+      <h3>Elevator Pitch</h3>
+      <p id="pitch"></p>
+      <h3>Target Audience</h3>
+      <p id="audience"></p>
+
+      <div class="actions">
+        <button id="backBtn" class="btn ghost">← Back</button>
+        <button id="downloadBtn" class="btn">Download</button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>PitchCraft — next-gen idea generator</p>
+    </footer>
+  </main>
+
+  <script>
+    const data = JSON.parse(localStorage.getItem('pitchcraftData') || '{}');
+    if(!data.name){
+      document.getElementById('output').innerHTML = '<p>No data found. Go back and generate first!</p>';
+    }else{
+      document.getElementById('startupName').textContent = data.name;
+      document.getElementById('tagline').textContent = data.tagline;
+      document.getElementById('pitch').textContent = data.pitch;
+      document.getElementById('audience').textContent = data.audience;
+    }
+
+    document.getElementById('backBtn').addEventListener('click', ()=> window.location.href='index.html');
+    document.getElementById('downloadBtn').addEventListener('click', ()=>{
+      const txt = `Startup: ${data.name}\nTagline: ${data.tagline}\n\nPitch:\n${data.pitch}\n\nAudience:\n${data.audience}`;
+      const blob = new Blob([txt], {type:'text/plain'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${data.name || 'pitch'}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(a.href);
+    });
+  </script>
+</body>
+</html>
